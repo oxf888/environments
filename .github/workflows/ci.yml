@@ -12,10 +12,9 @@ on:
 
 
 jobs:
-
   test:
     runs-on: ubuntu-latest
-    environment: production
+    environment: staging
     steps:
       - name: Use the secret safely
         run: |
