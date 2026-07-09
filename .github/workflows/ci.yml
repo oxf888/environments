@@ -1,0 +1,27 @@
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  workflow_dispatch:
+
+
+jobs:
+
+  test:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Use the secret safely
+        run: |
+          echo "Processing the secret, echoing it..."
+          echo $SECRET
+        env:
+          SECRET: ${{ secrets.secret }}
+
+
