@@ -19,9 +19,11 @@ jobs:
     steps:
       - name: Use the secret safely
         run: |
-          echo "Processing the secret, echoing it..."
+          echo "Processing the secret, variable, echoing it..."
           echo $SECRET
+          echo $VARIABLE
         env:
           SECRET: ${{ secrets.secret }}
+          VARIABLE: ${{ vars.variable }}
 
 
